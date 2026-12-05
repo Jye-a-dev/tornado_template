@@ -1,0 +1,34 @@
+{
+  "name": "tornado-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Production-ready Tornado 6.x native asyncio API template with Pydantic v2 and OpenAPI 3.1",
+  "scripts": {
+    "prepare": "husky",
+    "dev": "node scripts/run.mjs dev",
+    "build": "node scripts/run.mjs build",
+    "start": "node scripts/run.mjs start",
+    "type-check": "node scripts/run.mjs type-check",
+    "lint": "node scripts/run.mjs lint",
+    "format": "node scripts/run.mjs format",
+    "test": "node scripts/run.mjs test"
+  },
+  "lint-staged": {
+    "*.py": [
+      "uv run ruff check --fix",
+      "uv run ruff format"
+    ],
+    "*.{json,md,mjs,js,yaml,yml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
+    "swagger-ui-dist": "^5.36.0"
+  }
+}
